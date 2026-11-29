@@ -4,7 +4,7 @@ raw/rawg/jsonl/videogames_data.jsonl,.jsonl,4101.47
 raw/rawg/videogames_data.csv,.csv,1907.8
 raw/rawg/videogames_data.parquet,.parquet,964.8
 raw/steam/fronkongames/games.csv,.csv,382.56
-raw/steam/fronkongames/games.json,.json,973.38
+raw/steam/fronkongames/games.json,.json,991.97
 raw/steam/monthly_players/steamcharts.csv,.csv,36.13
 raw/steam/recommendations/games.csv,.csv,4.64
 raw/steam/recommendations/games_metadata.json,.json,16.74
@@ -15,7 +15,7 @@ raw/steam/steam-games-dataset.zip.kaggle-partial,.kaggle-partial,0.0
 raw/twitch/evolution/Twitch_game_data.csv,.csv,1.56
 raw/twitch/evolution/Twitch_global_data.csv,.csv,0.01
 raw/twitch/streamers/datasetV2.csv,.csv,0.12
-raw/xml/wikidata/wikidata_video_games.xml,.xml,0.71
+raw/xml/wikidata/wikidata_video_games.xml,.xml,0.7
 raw/youtube/youtube_search_results.json,.json,0.12
 raw/youtube/youtube_video_statistics.json,.json,0.04
 raw/youtube/youtube_videos.csv,.csv,0.07
