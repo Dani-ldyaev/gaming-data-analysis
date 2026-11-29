@@ -1,2 +1,2 @@
-﻿groups_tested,kruskal_statistic,p_value,p_value_display
-12,608.4350620973249,2.1974942672504662e-123,2.2e-123
+﻿,groups_tested,kruskal_statistic,p_value,p_value_display
+0,12,608.4350620973249,2.1974942672504662e-123,2.2e-123
