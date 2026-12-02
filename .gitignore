@@ -222,6 +222,7 @@ __marimo__/
 # Local datasets and generated data
 /raw/
 /processed/
+!/processed/analysis/cross_source_game_profile_2_4.parquet
 /warehouse/*.duckdb
 
 
