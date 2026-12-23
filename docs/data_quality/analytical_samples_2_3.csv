@@ -1,0 +1,14 @@
+﻿sample,rows,games,condition
+catalog_all,156468,156468,TRUE
+catalog_released_by_collection,156467,156467,catalog_age_days IS NOT NULL
+catalog_with_reviews,83193,83193,review_count > 0
+catalog_zero_reviews,73275,73275,review_count = 0
+catalog_at_least_100_reviews,22561,22561,review_count >= 100
+catalog_reviews_but_zero_recommendations,64437,64437,review_count > 0 AND recommendations = 0
+catalog_source_update_known,32649,32649,source_updated_at IS NOT NULL
+player_forecast_all,523626,6226,TRUE
+player_forecast_latest_origin,3406,3406,as_of_month = DATE '2025-06-01'
+review_windows_eligible,44728,44728,TRUE
+review_windows_has_records,35206,35206,observed_records_total > 0
+review_windows_early_observed,32559,32559,early_reviews > 0
+review_windows_both_observed,27405,27405,early_reviews > 0 AND future_reviews > 0

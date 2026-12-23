@@ -1,0 +1,3 @@
+﻿target,model_1,model_2,metric,difference,ci_lower,ci_upper,bootstrap_replicates
+high_interest,CatBoost,Random Forest,roc_auc,0.016046685383533377,0.013461260165109058,0.01864368569393343,1000
+high_interest,CatBoost,Dummy,roc_auc,0.41965610244798324,0.41461994704294075,0.4249384248582804,1000

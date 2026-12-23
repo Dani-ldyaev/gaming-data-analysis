@@ -8,22 +8,27 @@ Steam Reviews и Epic Games Store не входят в текущий проце
 
 ## Kaggle
 
-Ноутбук 2.2 загружает шесть наборов через KaggleHub и копирует их файлы в `raw/`.
+Ноутбук 2.2 загружает шесть наборов через KaggleHub с закреплёнными версиями и копирует их файлы в `raw/`. Версии соответствуют расчётному запуску 22.12.2026 (21.12.2026, 21:58 UTC).
 
-| Набор | Kaggle handle | Каталог назначения | Использование |
-|---|---|---|---|
-| FronkonGames Steam Games Dataset | `fronkongames/steam-games-dataset` | `raw/steam/fronkongames/` | Каталог игр Steam |
-| RAWG Games Dataset | `atalaydenknalbant/rawg-games-dataset` | `raw/rawg/` | Каталог игр RAWG |
-| Top 1000 Twitch Streamers | `hibrahimag1/top-1000-twitch-streamers-data-may-2024` | `raw/twitch/streamers/` | Профили стримеров |
-| Game Recommendations on Steam | `antonkozyriev/game-recommendations-on-steam` | `raw/steam/recommendations/` | Игры, рекомендации, пользователи и метаданные |
-| Evolution of Top Games on Twitch | `rankirsh/evolution-of-top-games-on-twitch` | `raw/twitch/evolution/` | Помесячные данные Twitch |
-| Steam Monthly Average Players | `lunthu/steam-monthly-average-players` | `raw/steam/monthly_players/` | Динамика числа игроков Steam |
+| Набор | Kaggle handle | Версия | Каталог назначения | Использование |
+|---|---|---:|---|---|
+| FronkonGames Steam Games Dataset | `fronkongames/steam-games-dataset` | 66 | `raw/steam/fronkongames/` | Каталог игр Steam |
+| RAWG Games Dataset | `atalaydenknalbant/rawg-games-dataset` | 4 | `raw/rawg/` | Каталог игр RAWG |
+| Top 1000 Twitch Streamers | `hibrahimag1/top-1000-twitch-streamers-data-may-2024` | 3 | `raw/twitch/streamers/` | Профили стримеров |
+| Game Recommendations on Steam | `antonkozyriev/game-recommendations-on-steam` | 28 | `raw/steam/recommendations/` | Игры, рекомендации, пользователи и метаданные |
+| Evolution of Top Games on Twitch | `rankirsh/evolution-of-top-games-on-twitch` | 17 | `raw/twitch/evolution/` | Помесячные данные Twitch |
+| Steam Monthly Average Players | `lunthu/steam-monthly-average-players` | 2 | `raw/steam/monthly_players/` | Динамика числа игроков Steam |
 
 ### Steam Games
 
 Основной файл для подготовки — `raw/steam/fronkongames/games.json`. В наборе также есть `games.csv`, но 2.3 использует JSON: CSV-представление может иметь смещённые столбцы.
 
 Результат подготовки: `processed/games/steam_games.parquet`.
+
+В дополнение к исходным жанрам и категориям сохраняются поддерживаемые ОС и языки, разработчики, издатели, достижения, DLC, возрастные ограничения, краткое описание, а также доступные данные о цене и времени обновления записи. Витрина `steam_catalog_features` рассчитывает общее число пользовательских оценок `positive + negative` и долю положительных оценок при ненулевом знаменателе. Счётчик `recommendations` сохраняется для сравнения. Дата получения каталога и дата обновления отдельной строки источника могут различаться.
+
+- [Описание Steam Games Dataset](https://huggingface.co/datasets/FronkonGames/steam-games-dataset)
+- [Код и описание обновления источника](https://github.com/FronkonGames/Steam-Games-Scraper)
 
 ### RAWG
 
@@ -42,11 +47,15 @@ Steam Reviews и Epic Games Store не входят в текущий проце
 
 2.3 подготавливает таблицы игр, рекомендаций, пользователей и метаданных. Рекомендации связываются с играми по `app_id`.
 
+На их основе формируется витрина `steam_review_windows` с числом наблюдаемых отзывов в первые 30 и следующие 60 дней после даты выпуска. Даты записей ограничивают календарный диапазон исследования. Набор записей может быть неполным относительно агрегированных счётчиков игр, поэтому эти поля используются с оговоркой об охвате.
+
 ### Steam Monthly Players
 
 Файл: `raw/steam/monthly_players/steamcharts.csv`.
 
 Единица наблюдения — игра за месяц. В 2.3 месяц преобразуется в дату, а `gain` — в числовой тип. Значения, которые не удалось преобразовать, становятся пропусками; исходные значения сохраняются в `gain_raw`.
+
+Для задачи прогнозирования формируется витрина `steam_player_forecast` по полным окнам из 6 последовательных наблюдаемых месяцев и следующих 3 месяцев. Пропущенные месяцы не заменяются нулями.
 
 ### Twitch
 
@@ -68,7 +77,7 @@ Steam Reviews и Epic Games Store не входят в текущий проце
 - `raw/youtube/youtube_video_statistics.json`;
 - `raw/youtube/youtube_videos.csv`.
 
-В 2.3 используется CSV. Поле `game_name` — поисковый запрос, а не подтверждение того, что ролик посвящён этой игре. Один `video_id` может встречаться в результатах нескольких запросов.
+В 2.3 используется CSV. Поле `game_name` — поисковый запрос, а не подтверждение того, что ролик посвящён этой игре. Один `video_id` может встречаться в результатах нескольких запросов. В расчётном запуске получено 299 строк и 299 уникальных видеороликов.
 
 Ключ хранится локально в корневом `.env` как `YOUTUBE_API_KEY`; его нельзя добавлять в Git. Результаты зависят от API-квоты и доступности статистики.
 
@@ -93,7 +102,7 @@ Steam Reviews и Epic Games Store не входят в текущий проце
 
 В 2.4 записи агрегируются по URI сущности. Полученный профиль сохраняется в `docs/data_quality/wikidata_entity_profile_2_4.csv` и используется для обогащения профиля Steam-игр через `game_source_mapping`.
 
-В текущем выполнении 2.3 получено 1 000 строк Wikidata и 4 уникальных непроверенных совпадения по названию со Steam. Это позволяет продемонстрировать интеграцию справочных атрибутов, но недостаточно для обобщающих статистических выводов по объединённой выборке.
+В последнем проверенном локальном снимке получено 1 000 строк по 23 сущностям Wikidata и три уникальных непроверенных совпадения по названию со Steam. Это позволяет продемонстрировать интеграцию справочных атрибутов. Из-за низкого покрытия обобщение результатов по этому источнику требует более широкой выборки.
 
 ## Межисточниковая интеграция
 
